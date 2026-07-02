@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Si Apel: Penjelajah Tubuh Manusia</title>
+    <meta name="description"
+        content="Aplikasi edukasi interaktif sistem pencernaan manusia melalui petualangan Si Apel.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- BGM -->
+    <audio id="bg-music" loop>
+        <source src="BGM Petualangan Si Apel.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FLOATING EMOJIS KIRI — Makanan -->
+    <span class="float-emoji fe-l1">🍎</span>
+    <span class="float-emoji fe-l2">🥦</span>
+    <span class="float-emoji fe-l3">🍌</span>
+    <span class="float-emoji fe-l4">🥕</span>
+    <span class="float-emoji fe-l5">🍇</span>
+    <span class="float-emoji fe-l6">🍞</span>
+
+    <!-- FLOATING EMOJIS KANAN — Ekspresi & Fun -->
+    <span class="float-emoji fe-r1">😊</span>
+    <span class="float-emoji fe-r2">⭐</span>
+    <span class="float-emoji fe-r3">🎉</span>
+    <span class="float-emoji fe-r4">💡</span>
+    <span class="float-emoji fe-r5">🌈</span>
+    <span class="float-emoji fe-r6">✨</span>
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+        <button id="music-toggle" onclick="toggleMusic()" title="Mute / Unmute">🔊</button>
+
+        <!-- SPLASH SCREEN -->
+        <div id="splash-screen" class="screen active">
+            <div id="apple-logo">🍎</div>
+            <h1>Petualangan Si Apel</h1>
+            <p>Penjelajah Tubuh Manusia</p>
+            <p class="narration">"Selamat datang di Petualangan Si Apel!"</p>
+            <p class="loading-text">Memuat petualangan...</p>
+        </div>
+
+        <!-- MENU UTAMA -->
+        <div id="main-menu" class="screen">
+            <div class="menu-icon">👋</div>
+            <h1>Menu Utama</h1>
+            <p class="narration">"Pilih menu untuk memulai perjalananmu!"</p>
+            <div class="menu-buttons">
+                <button class="btn" onclick="startAdventure()">🍎 Mulai Petualangan</button>
+                <button class="btn btn-secondary" onclick="navigateTo('materi-page')">📖 Materi</button>
+                <button class="btn btn-ghost" onclick="navigateTo('kuis-page'); startQuiz()">📝 Kuis</button>
+                <button class="btn btn-ghost btn-exit" onclick="exitApp()">Keluar</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN PETUALANGAN -->
+        <div id="adventure-page" class="screen">
+            <h2 id="organ-title">Organ Pencernaan</h2>
+            <p class="narration">"Mari kita jelajahi organ pencernaan satu per satu!"</p>
+            <div class="video-container">
+                <video id="organ-video" playsinline muted loop></video>
+            </div>
+            <div class="organ-description-box">
+                <p id="organ-text">Penjelasan organ akan muncul di sini.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-ghost" onclick="prevOrgan()">⬅ Kembali</button>
+                <button class="btn" id="organ-next-btn" onclick="nextOrgan()">Lanjut ➡</button>
+            </div>
+        </div>
+
+        <!-- MATERI -->
+        <div id="materi-page" class="screen">
+            <h2>📖 Materi Pencernaan</h2>
+            <p class="narration">"Pelajari lebih lanjut tentang sistem pencernaan manusia."</p>
+            <div class="materi-box">
+                <p><strong>🍎 Sistem Pencernaan Manusia</strong></p>
+                <p>Sistem pencernaan adalah tempat memproses makanan agar nutrisinya bisa diserap tubuh.
+                    Proses ini dimulai dari <strong>Mulut</strong> (mengunyah), lalu ke
+                    <strong>Kerongkongan</strong> (mendorong makanan), menuju
+                    <strong>Lambung</strong> (mengaduk dengan asam), kemudian ke
+                    <strong>Usus Halus</strong> (menyerap gizi), dan berakhir di
+                    <strong>Usus Besar</strong> (menyerap air dan membuang sisa).
+                </p>
+            </div>
+            <button class="btn btn-ghost" onclick="navigateTo('main-menu')" style="margin-top:20px;">⬅ Kembali</button>
+        </div>
+
+        <!-- KUIS -->
+        <div id="kuis-page" class="screen">
+            <div id="quiz-content">
+                <div id="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <h2>Kuis 📝</h2>
+                <p class="narration">"Jawab pertanyaan berikut sesuai pemahamanmu!"</p>
+                <p id="question-text" class="question-text">Pertanyaan...</p>
+                <div id="options-container" class="options-container"></div>
+                <div class="nav-buttons" style="margin-top:20px;">
+                    <button class="btn btn-ghost" id="quiz-back-btn" onclick="prevQuestion()">⬅ Kembali</button>
+                    <button class="btn" id="next-btn" style="display:none;">Lanjut ➡</button>
+                </div>
+            </div>
+            <div id="result-container">
+                <div class="result-icon">🎉</div>
+                <h2>Hasil Kuis</h2>
+                <p class="narration">"Selamat! Berikut hasil pembelajaranmu."</p>
+                <div class="result-stats">
+                    <div class="stat-box stat-correct">Benar<br><span id="correct-count" class="stat-count">0</span>
+                    </div>
+                    <div class="stat-box stat-wrong">Salah<br><span id="wrong-count" class="stat-count">0</span></div>
+                </div>
+                <p>Nilai Akhir:</p>
+                <span class="score-highlight" id="final-score">0</span>
+                <p id="score-description"></p>
+                <div class="result-buttons">
+                    <button class="btn" onclick="startQuiz()">Coba Lagi</button>
+                    <button class="btn btn-ghost" onclick="navigateTo('main-menu')">Selesai</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Eksternal -->
+    <script src="script.js"></script>
+</body>
+
+</html>
